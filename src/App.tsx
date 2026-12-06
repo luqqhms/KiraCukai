@@ -63,8 +63,19 @@ function loadLocalState(): AppState {
 }
 
 export default function App() {
-  const { user, authReady, authBusy, authError, signInWithGoogle, signOutUser } =
-    useFirebaseAuth();
+  const {
+    user,
+    demoSession,
+    isAuthenticated,
+    authReady,
+    authBusy,
+    authError,
+    authNotice,
+    signInWithGoogle,
+    signInWithEmail,
+    registerWithEmail,
+    signOutUser,
+  } = useFirebaseAuth();
 
   const [state, setState] = useState<AppState>(loadLocalState);
   const [activeFilingId, setActiveFilingId] = useState<string>('ya2025');
@@ -73,6 +84,7 @@ export default function App() {
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
 
   const filingDirtyRef = useRef(false);
+  const wasAuthenticatedRef = useRef(false);
   const isCloudVerified = Boolean(authReady && user && user.emailVerified);
 
   // Surface async Firestore errors to React ErrorBoundary
@@ -92,16 +104,27 @@ export default function App() {
     [state.notifications]
   );
 
-  // Persist local fallback when signed out
+  // Navigate to YA 2025 Filing automatically upon transitioning from signed-out to signed-in
   useEffect(() => {
-    if (!user) {
+    if (isAuthenticated && !wasAuthenticatedRef.current) {
+      setState((prev) => ({
+        ...prev,
+        route: prev.route === 'sign-in' ? 'filing' : prev.route,
+      }));
+    }
+    wasAuthenticatedRef.current = isAuthenticated;
+  }, [isAuthenticated]);
+
+  // Persist local fallback when not using verified Firestore sync
+  useEffect(() => {
+    if (!isCloudVerified) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
         // Ignore storage quota errors in sandboxed frames
       }
     }
-  }, [state, user]);
+  }, [state, isCloudVerified]);
 
   // Load workspace from Firestore once authenticated & email verified
   useEffect(() => {
@@ -425,6 +448,56 @@ export default function App() {
     }
   };
 
+  // Gate 1: Auth loading check
+  if (!authReady) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <SandboxBanner t={t} />
+        <main className="flex-1 flex items-center justify-center p-gutter-lg">
+          <div className="rounded-lg bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-sm p-gutter-xl flex items-center gap-gutter-md">
+            <span className="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">
+              account_balance
+            </span>
+            <p className="font-body text-body-lg text-light-on-surface">
+              {state.lang === 'ms' ? 'Memuatkan sesi KiraCukai...' : 'Loading KiraCukai session...'}
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Gate 2: Require Sign In first before entering the KiraCukai workspace
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <SandboxBanner t={t} />
+        <main className="flex-1 flex flex-col justify-center">
+          <SignInView
+            standaloneGate
+            user={user}
+            demoSession={demoSession}
+            isAuthenticated={isAuthenticated}
+            authReady={authReady}
+            authBusy={authBusy}
+            authError={authError}
+            authNotice={authNotice}
+            syncingCloud={syncingCloud}
+            lang={state.lang}
+            profile={state.profile}
+            onChangeLang={handleChangeLang}
+            onSignInGoogle={signInWithGoogle}
+            onSignInEmail={signInWithEmail}
+            onRegisterEmail={registerWithEmail}
+            onSignOut={signOutUser}
+            onNavigateRoute={handleSelectRoute}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  // Authenticated KiraCukai Application Shell
   return (
     <div className="min-h-screen flex flex-col">
       <SandboxBanner t={t} />
@@ -439,6 +512,7 @@ export default function App() {
           unreadNotifications={unreadNotifications}
           t={t}
           user={user}
+          demoSession={demoSession}
           authReady={authReady}
           authBusy={authBusy}
           authError={authError}
@@ -480,13 +554,19 @@ export default function App() {
           {state.route === 'sign-in' && (
             <SignInView
               user={user}
+              demoSession={demoSession}
+              isAuthenticated={isAuthenticated}
               authReady={authReady}
               authBusy={authBusy}
               authError={authError}
+              authNotice={authNotice}
               syncingCloud={syncingCloud}
               lang={state.lang}
               profile={state.profile}
+              onChangeLang={handleChangeLang}
               onSignInGoogle={signInWithGoogle}
+              onSignInEmail={signInWithEmail}
+              onRegisterEmail={registerWithEmail}
               onSignOut={signOutUser}
               onNavigateRoute={handleSelectRoute}
             />

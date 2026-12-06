@@ -1,4 +1,5 @@
 import type { User } from 'firebase/auth';
+import { DEMO_ACCOUNT } from '../contexts/FirebaseContext';
 import type { TranslationDict } from '../data/i18n';
 import type { Language, SidebarRoute, TaxpayerProfile } from '../types/tax';
 
@@ -11,6 +12,7 @@ interface SidebarProps {
   unreadNotifications: number;
   t: TranslationDict;
   user: User | null;
+  demoSession: boolean;
   authReady: boolean;
   authBusy: boolean;
   authError: string | null;
@@ -28,6 +30,7 @@ export function Sidebar({
   unreadNotifications,
   t,
   user,
+  demoSession,
   authReady,
   authBusy,
   authError,
@@ -45,9 +48,9 @@ export function Sidebar({
     { id: 'dashboard', icon: 'dashboard', label: t.navDashboard },
     {
       id: 'sign-in',
-      icon: 'login',
+      icon: 'account_circle',
       label: t.navSignIn,
-      pill: user ? 'CLOUD' : undefined,
+      pill: user ? 'CLOUD' : demoSession ? 'DEMO' : undefined,
     },
     { id: 'profile', icon: 'badge', label: t.navProfile },
     { id: 'income', icon: 'payments', label: t.navIncome },
@@ -63,6 +66,8 @@ export function Sidebar({
       badge: unreadNotifications,
     },
   ];
+
+  const activeEmail = user?.email || (demoSession ? DEMO_ACCOUNT.email : null);
 
   return (
     <aside className="no-print w-full lg:w-64 shrink-0 bg-light-surface-container-lowest/75 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-lg gap-gutter-lg">
@@ -105,20 +110,23 @@ export function Sidebar({
             {profile.residencyStatus} · {profile.residencyDays} days ({profile.residencyRule})
           </p>
 
-          {/* Firebase Account Action */}
+          {/* Account Status & Sign Out */}
           <div className="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant/40 flex flex-col gap-gutter-xs">
             {!authReady ? (
               <span className="font-label text-label-sm text-light-on-surface-variant">
                 {lang === 'ms' ? 'Menyemak akaun...' : 'Checking account...'}
               </span>
-            ) : user ? (
+            ) : activeEmail ? (
               <div className="flex flex-col gap-gutter-xs">
-                <p className="font-label text-label-sm text-light-secondary truncate" title={user.email ?? ''}>
+                <p
+                  className="font-label text-label-sm text-light-secondary truncate"
+                  title={activeEmail}
+                >
                   {syncingCloud
                     ? lang === 'ms'
                       ? 'Menyegerakkan...'
                       : 'Syncing...'
-                    : user.email || 'Signed in'}
+                    : activeEmail}
                 </p>
                 <button
                   type="button"
