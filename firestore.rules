@@ -1,0 +1,346 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTin(tin) {
+      return tin is string && tin.size() >= 3 && tin.size() <= 32 && tin.matches('^[a-zA-Z0-9\\-]+$');
+    }
+
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Entity Validation Blueprints (Synchronicity with firebase-blueprint.json) ---
+    function isValidUserAccount(data) {
+      return data.keys().hasAll(['ownerId', 'lang', 'activeFilingId', 'seeded', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'lang', 'activeFilingId', 'seeded', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.lang in ['en', 'ms']
+        && isValidId(data.activeFilingId)
+        && data.seeded is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTaxpayerProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'fullName', 'roleLabel', 'tin', 'nricMasked',
+          'residencyDays', 'residencyStatus', 'residencyRule', 'maritalStatus',
+          'email', 'authorisedAgent', 'employerName', 'employerCode',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'fullName', 'roleLabel', 'tin', 'nricMasked',
+          'residencyDays', 'residencyStatus', 'residencyRule', 'maritalStatus',
+          'email', 'authorisedAgent', 'employerName', 'employerCode',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.roleLabel in ['TAXPAYER']
+        && isValidTin(data.tin)
+        && data.nricMasked is string && data.nricMasked.size() >= 4 && data.nricMasked.size() <= 20
+        && data.residencyDays is int && data.residencyDays >= 0 && data.residencyDays <= 366
+        && data.residencyStatus in ['Resident', 'Non-Resident']
+        && data.residencyRule in ['DAYS_182', 'NON_RES_FLAT_30']
+        && data.maritalStatus in ['Married (Spouse No Income)', 'Married (Joint/Separate)', 'Single']
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.authorisedAgent is string && data.authorisedAgent.size() >= 1 && data.authorisedAgent.size() <= 120
+        && data.employerName is string && data.employerName.size() >= 1 && data.employerName.size() <= 120
+        && data.employerCode is string && data.employerCode.size() >= 1 && data.employerCode.size() <= 32 && data.employerCode.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMoneyVal(val) {
+      return (val is int || val is float) && val >= 0 && val <= 100000000;
+    }
+
+    function isValidIncomeMap(inc) {
+      return inc is map
+        && inc.keys().hasAll(['employmentRM', 'bonusAllowanceRM', 'otherIncomeRM', 'pcbPaidRM', 'eaPrefillApplied'])
+        && inc.keys().hasOnly(['employmentRM', 'bonusAllowanceRM', 'otherIncomeRM', 'pcbPaidRM', 'eaPrefillApplied'])
+        && isValidMoneyVal(inc.employmentRM)
+        && isValidMoneyVal(inc.bonusAllowanceRM)
+        && isValidMoneyVal(inc.otherIncomeRM)
+        && isValidMoneyVal(inc.pcbPaidRM)
+        && inc.eaPrefillApplied is bool;
+    }
+
+    function isValidReliefsMap(rel) {
+      return rel is map
+        && rel.keys().hasAll([
+          'spouseRM', 'childCount', 'epfRM', 'lifeInsRM', 'eduMedInsRM',
+          'socsoEisRM', 'lifestyleRM', 'sportsRM', 'parentMedicalRM', 'sspnRM'
+        ])
+        && rel.keys().hasOnly([
+          'spouseRM', 'childCount', 'epfRM', 'lifeInsRM', 'eduMedInsRM',
+          'socsoEisRM', 'lifestyleRM', 'sportsRM', 'parentMedicalRM', 'sspnRM'
+        ])
+        && isValidMoneyVal(rel.spouseRM)
+        && rel.childCount is int && rel.childCount >= 0 && rel.childCount <= 15
+        && isValidMoneyVal(rel.epfRM)
+        && isValidMoneyVal(rel.lifeInsRM)
+        && isValidMoneyVal(rel.eduMedInsRM)
+        && isValidMoneyVal(rel.socsoEisRM)
+        && isValidMoneyVal(rel.lifestyleRM)
+        && isValidMoneyVal(rel.sportsRM)
+        && isValidMoneyVal(rel.parentMedicalRM)
+        && isValidMoneyVal(rel.sspnRM);
+    }
+
+    function isValidTaxFiling(data) {
+      return data.keys().hasAll([
+          'ownerId', 'taxYear', 'step', 'income', 'reliefs',
+          'status', 'declaredAccurate', 'submittedAt', 'acknowledgementId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'taxYear', 'step', 'income', 'reliefs',
+          'status', 'declaredAccurate', 'submittedAt', 'acknowledgementId',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.taxYear is int && data.taxYear >= 2020 && data.taxYear <= 2035
+        && data.step is int && data.step >= 1 && data.step <= 5
+        && isValidIncomeMap(data.income)
+        && isValidReliefsMap(data.reliefs)
+        && data.status in ['DRAFT ESTIMATE', 'SUBMITTED (SANDBOX)']
+        && data.declaredAccurate is bool
+        && data.submittedAt is string && data.submittedAt.size() <= 64
+        && data.acknowledgementId is string && data.acknowledgementId.size() <= 64
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentReceipt(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'categoryCode', 'categoryLabel', 'vendor',
+          'date', 'amountRM', 'status', 'referenceNo', 'notes',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'categoryCode', 'categoryLabel', 'vendor',
+          'date', 'amountRM', 'status', 'referenceNo', 'notes',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.categoryCode in ['PARENT_MEDICAL', 'LIFESTYLE', 'LIFESTYLE_SPORTS', 'SSPN', 'EDU_MED_INS', 'EA_FORM']
+        && data.categoryLabel is string && data.categoryLabel.size() >= 1 && data.categoryLabel.size() <= 64
+        && data.vendor is string && data.vendor.size() >= 1 && data.vendor.size() <= 120
+        && isValidDateStr(data.date)
+        && isValidMoneyVal(data.amountRM)
+        && data.status in ['Verified', 'Pending Review']
+        && data.referenceNo is string && data.referenceNo.size() >= 1 && data.referenceNo.size() <= 64
+        && data.notes is string && data.notes.size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'ownerId', 'titleEn', 'titleMs', 'bodyEn', 'bodyMs',
+          'timestamp', 'type', 'read', 'targetRoute',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'titleEn', 'titleMs', 'bodyEn', 'bodyMs',
+          'timestamp', 'type', 'read', 'targetRoute',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 160
+        && data.titleMs is string && data.titleMs.size() >= 1 && data.titleMs.size() <= 160
+        && data.bodyEn is string && data.bodyEn.size() >= 1 && data.bodyEn.size() <= 500
+        && data.bodyMs is string && data.bodyMs.size() >= 1 && data.bodyMs.size() <= 500
+        && data.timestamp is string && data.timestamp.size() >= 1 && data.timestamp.size() <= 40
+        && data.type in ['info', 'warning', 'success']
+        && data.read is bool
+        && data.targetRoute in ['dashboard', 'filing', 'profile', 'ea-prefill', 'documents', 'notifications']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && isOwner(userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && isOwner(userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['lang', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['activeFilingId', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['lang', 'activeFilingId', 'seeded', 'updatedAt'])
+        );
+      allow delete: if false;
+
+      // Isolated PII Profile Document
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && isOwner(userId);
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && docId == 'profile'
+          && isValidTaxpayerProfile(incoming())
+          && isOwner(userId)
+          && hasParentUser(userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && docId == 'profile'
+          && isValidTaxpayerProfile(incoming())
+          && isOwner(userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'tin', 'nricMasked', 'residencyDays', 'residencyStatus',
+            'residencyRule', 'maritalStatus', 'email', 'authorisedAgent',
+            'employerName', 'employerCode', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      // YA 2025 Filings Subcollection (Terminal State Locked once SUBMITTED (SANDBOX))
+      match /filings/{filingId} {
+        allow get: if isValidId(userId) && isValidId(filingId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(filingId)
+          && isValidTaxFiling(incoming())
+          && isOwner(userId)
+          && hasParentUser(userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(filingId)
+          && isValidTaxFiling(incoming())
+          && isOwner(userId)
+          && existing().status != 'SUBMITTED (SANDBOX)'
+          && incoming().ownerId == existing().ownerId
+          && incoming().taxYear == existing().taxYear
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (
+              incoming().status == 'DRAFT ESTIMATE'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['step', 'income', 'reliefs', 'declaredAccurate', 'updatedAt'])
+            )
+            || (
+              incoming().status == 'SUBMITTED (SANDBOX)'
+              && incoming().declaredAccurate == true
+              && incoming().submittedAt.size() > 0
+              && incoming().acknowledgementId.size() > 0
+              && incoming().diff(existing()).affectedKeys().hasOnly(['step', 'income', 'reliefs', 'status', 'declaredAccurate', 'submittedAt', 'acknowledgementId', 'updatedAt'])
+            )
+          );
+        allow delete: if false;
+      }
+
+      // Supporting Receipts Vault
+      match /documents/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && isValidDocumentReceipt(incoming())
+          && isOwner(userId)
+          && hasParentUser(userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && isValidDocumentReceipt(incoming())
+          && isOwner(userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+      }
+
+      // Taxpayer Notifications
+      match /notifications/{notifId} {
+        allow get: if isValidId(userId) && isValidId(notifId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(notifId)
+          && isValidNotification(incoming())
+          && isOwner(userId)
+          && hasParentUser(userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(notifId)
+          && isValidNotification(incoming())
+          && isOwner(userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+  }
+}

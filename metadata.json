@@ -1,0 +1,8 @@
+{
+  "name": "KiraCukai",
+  "description": "YA 2025 Individual Income Tax Estimator & Reliefs Calculator (Form BE)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

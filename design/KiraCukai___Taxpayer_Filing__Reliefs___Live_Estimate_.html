@@ -1,0 +1,858 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiraCukai — Taxpayer Filing (YA 2025 Reliefs &amp; Live Estimate)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c2e1260cfce820e1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#00274E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F3D6E',
+        'light-on-primary-container': '#84A9E0',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#441A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#662B00',
+        'light-on-tertiary-container': '#FB8841',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#F9F9FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E8EC',
+        'light-surface-container-highest': '#E2E2E7',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#DFE2ED',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#737780',
+        'light-outline-variant': '#C3C6D0',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#A5C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#0F3D6E',
+        'dark-on-primary-container': '#84A9E0',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#662B00',
+        'dark-on-tertiary-container': '#FB8841',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C1F',
+        'dark-surface-container': '#1E2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333538',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#43474F',
+        'dark-on-surface-variant': '#C3C6D0',
+        'dark-outline': '#8D919A',
+        'dark-outline-variant': '#43474F',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#396092',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glass-ambient {
+      background-image:
+        radial-gradient(at 8% 8%, rgba(15, 61, 110, 0.09) 0px, transparent 48%),
+        radial-gradient(at 92% 14%, rgba(0, 106, 99, 0.10) 0px, transparent 45%),
+        radial-gradient(at 52% 94%, rgba(15, 61, 110, 0.06) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body glass-ambient min-h-screen flex flex-col">
+
+  <!-- Persistent Sandbox Banner (FR-12.2) -->
+  <!-- COMPONENT: banner-warning -->
+  <div role="region" aria-label="Sandbox environment notice" data-component-id="banner-warning" data-component-type="banner" data-component-variant="warning" class="w-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md z-30">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+      <p data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="sandboxBanner">
+        SANDBOX — synthetic data only. Rule set YA2025-v1 active. Not connected to live LHDN MyTax.
+      </p>
+    </div>
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ENV: SANDBOX · UTC+8</span>
+  </div>
+
+  <!-- App Shell -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Glassmorphic Left Navigation Rail -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest/75 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary block leading-tight">KiraCukai</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">LHDN Tax Estimator</span>
+          </div>
+        </div>
+
+        <!-- Taxpayer Identity Card -->
+        <div class="rounded-md bg-light-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/60 p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Luqman Hakim</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">TAXPAYER</span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">TIN IG9000000003</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Resident · 365 days (DAYS_182)</p>
+        </div>
+
+        <!-- Role-Filtered Navigation -->
+        <nav aria-label="Taxpayer navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto pb-gutter-xs lg:pb-0">
+          <a href="#dashboard" class="shrink-0 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low transition duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navDashboard">Dashboard</span>
+          </a>
+          <a href="#filing" aria-current="page" class="shrink-0 flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary shadow-sm">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navFiling">YA 2025 Filing</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary">BE</span>
+          </a>
+          <a href="#profile" class="shrink-0 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low transition duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navProfile">Profile &amp; Residency</span>
+          </a>
+          <a href="#ea-prefill" class="shrink-0 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low transition duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navEA">EA Pre-fill</span>
+          </a>
+          <a href="#documents" class="shrink-0 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low transition duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navDocs">Documents</span>
+          </a>
+          <a href="#notifications" class="shrink-0 flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low transition duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="navAlerts">Notifications</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Language & Agent Info Footer -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/50">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" data-i18n="languageLabel">Language</span>
+          <div class="inline-flex rounded bg-light-surface-container p-gutter-xs border border-light-outline-variant/50" role="group" aria-label="Language switch">
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition duration-state-change">EN</button>
+            <button type="button" id="lang-ms" onclick="setLang(&#39;ms&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition duration-state-change">BM</button>
+          </div>
+        </div>
+        <div class="text-light-on-surface-variant">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm">NRIC: ******-**-5412</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm">Agent: Grace Wong (Authorised)</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Context -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface" data-i18n="pageTitle">
+              YA 2025 Individual Income Tax Return
+            </h1>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              Form BE · Resident
+            </span>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md">DRAFT ESTIMATE</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="pageSubtitle">
+            Filing deadline: 15/05/2026 (e-Filing) · Rule set YA2025-v1 · Relief caps and group limits are applied automatically.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest/80 backdrop-blur-md text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="saveDraft">Save Draft</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 5-Step Filing Stepper (§14.1) -->
+      <section aria-label="Filing progress" class="rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/60 shadow-sm p-gutter-md">
+        <ol class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+          <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container/40 text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="stepProfile">1. Profile</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container/40 text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="stepIncome">2. Income</span>
+          </li>
+          <li aria-current="step" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="stepReliefs">3. Reliefs</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="stepReview">4. Review</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md" data-i18n="stepSubmit">5. Submit</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Two-Column Workspace: Left Reliefs Catalogue (8 cols) + Right Live Estimate (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: EA Pre-fill Notice + Relief Claims -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- EA Pre-fill Accepted Banner -->
+          <!-- COMPONENT: banner-info -->
+          <div role="region" aria-label="EA pre-fill summary" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="w-full rounded-md bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/70 px-gutter-md py-gutter-sm flex items-start sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start sm:items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[22px] text-light-secondary shrink-0" aria-hidden="true">verified</span>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface" data-i18n="eaTitle">
+                  EA Pre-fill Accepted · Maju Teknologi Sdn Bhd (EMP-001)
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                  Employment RM 120,000.00 · EPF RM 13,200.00 · SOCSO/EIS RM 504.00 · PCB RM 6,600.00
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 1: Automatic & Family Reliefs -->
+          <section class="rounded-lg bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/40 pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface" data-i18n="catFamily">Personal &amp; Family Reliefs</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Automatic individual relief plus spouse and qualifying children.</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums" id="subtotal-family">RM 17,000.00</span>
+            </header>
+
+            <!-- SELF (Automatic) -->
+            <div class="rounded bg-light-surface-container-low/70 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Individual &amp; Dependent Relatives (SELF)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">AUTOMATIC</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Applied automatically for resident taxpayers under YA 2025.</p>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">RM 9,000.00</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Cap: RM 9,000.00</p>
+              </div>
+            </div>
+
+            <!-- SPOUSE -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <label for="input-spouse" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface block">Spouse (No Income) · SPOUSE</label>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cap RM 4,000.00 per YA.</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-spouse" type="number" min="0" step="100" value="4000" oninput="recompute()" class="w-28 rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-spouse" class="h-full bg-light-secondary rounded-full" style="width: 100%"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" id="label-spouse">Allowed: RM 4,000.00 / RM 4,000.00</span>
+              </div>
+            </div>
+
+            <!-- CHILD_U18 with Stepper -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Unmarried Child Under 18 · CHILD_U18</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">RM 2,000.00 per qualifying child (per-unit relief).</p>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <!-- COMPONENT: stepper-standard -->
+                <div role="group" aria-labelledby="stp-child-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant p-gutter-xs">
+                  <span id="stp-child-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-gutter-sm">Children</span>
+                  <button type="button" onclick="stepChild(-1)" aria-label="Decrease children count" class="w-8 h-8 inline-flex items-center justify-center rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <input id="input-child" type="number" min="0" max="15" step="1" value="2" oninput="recompute()" aria-label="Children count" class="w-10 text-center font-mono text-mono-md text-light-on-surface bg-transparent border-0 focus:ring-0 p-0 tabular-nums">
+                  <button type="button" onclick="stepChild(1)" aria-label="Increase children count" class="w-8 h-8 inline-flex items-center justify-center rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums w-28 text-right" id="allowed-child">RM 4,000.00</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Group 2: EPF, Insurance & Retirement (with Group Cap EPF_LIFE RM 7,000) -->
+          <section class="rounded-lg bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/40 pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface" data-i18n="catRetirement">EPF, Life Insurance &amp; Social Security</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Includes shared group cap <span class="font-mono text-mono-sm">EPF_LIFE</span> (RM 7,000.00 combined).</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums" id="subtotal-retirement">RM 10,950.00</span>
+            </header>
+
+            <!-- Group Cap Summary Meter -->
+            <div class="rounded bg-light-surface-container-low/80 border border-light-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Group Cap · EPF_LIFE</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums" id="label-epf-life-group">RM 7,000.00 / RM 7,000.00 used</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-epf-life-group" class="h-full bg-light-primary rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- EPF -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <label for="input-epf" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">EPF Contributions · EPF</label>
+                    <span id="badge-epf-capped" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">CAPPED</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pre-filled from EA: RM 13,200.00. Per-item cap RM 4,000.00.</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-epf" type="number" min="0" step="100" value="13200" oninput="recompute()" class="w-28 rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-epf" class="h-full bg-light-secondary rounded-full" style="width: 100%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" id="label-epf">Allowed: RM 4,000.00 / RM 4,000.00</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning" id="reason-epf">Reduced from RM 13,200.00 to RM 4,000.00 (per-item cap)</span>
+              </div>
+            </div>
+
+            <!-- LIFE_INS -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <label for="input-life" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface block">Life Insurance / Takaful · LIFE_INS</label>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cap RM 3,000.00 (shares RM 7,000.00 EPF_LIFE group cap).</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-life" type="number" min="0" step="100" value="3000" oninput="recompute()" class="w-28 rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-life" class="h-full bg-light-secondary rounded-full" style="width: 100%"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" id="label-life">Allowed: RM 3,000.00 / RM 3,000.00</span>
+            </div>
+
+            <!-- EDU_MED_INS -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <label for="input-edumed" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface block">Education &amp; Medical Insurance · EDU_MED_INS</label>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">YA 2025 cap increased to RM 4,000.00 (was RM 3,000.00 in YA 2024).</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-edumed" type="number" min="0" step="100" value="3600" oninput="recompute()" class="w-28 rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-edumed" class="h-full bg-light-secondary rounded-full" style="width: 90%"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" id="label-edumed">Allowed: RM 3,600.00 / RM 4,000.00 (RM 400.00 unused)</span>
+            </div>
+
+            <!-- SOCSO_EIS -->
+            <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <label for="input-socso" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">SOCSO / PERKESO &amp; EIS · SOCSO_EIS</label>
+                    <span id="badge-socso-capped" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">CAPPED</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pre-filled from EA: RM 504.00. Statutory cap RM 350.00.</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-socso" type="number" min="0" step="10" value="504" oninput="recompute()" class="w-28 rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="meter-socso" class="h-full bg-light-secondary rounded-full" style="width: 100%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" id="label-socso">Allowed: RM 350.00 / RM 350.00</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning" id="reason-socso">Reduced from RM 504.00 to RM 350.00 (per-item cap)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Group 3: Lifestyle, Parents & Savings -->
+          <section class="rounded-lg bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/40 pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface" data-i18n="catLifestyle">Lifestyle, Parents Medical &amp; SSPN</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3 supporting receipts attached in Documents.</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums" id="subtotal-lifestyle">RM 11,000.00</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <label for="input-lifestyle" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Lifestyle</label>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LIFESTYLE · Books, internet (Cap RM 2,500.00)</p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-lifestyle" type="number" min="0" step="100" value="2500" oninput="recompute()" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <label for="input-sports" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Sports Equipment</label>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">LIFESTYLE_SPORTS · Gym, fees (Cap RM 1,000.00)</p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-sports" type="number" min="0" step="50" value="1000" oninput="recompute()" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <label for="input-parent" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Parent Medical</label>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">3 receipts</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PARENT_MEDICAL · Carer, medical (Cap RM 8,000.00)</p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-parent" type="number" min="0" step="100" value="5500" oninput="recompute()" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest/70 border border-light-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <label for="input-sspn" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Net SSPN Savings</label>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SSPN · Education savings (Cap RM 8,000.00)</p>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">RM</span>
+                  <input id="input-sspn" type="number" min="0" step="100" value="2000" oninput="recompute()" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-right tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Sticky Live Estimate & Drill-Down -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-gutter-lg flex flex-col gap-gutter-md">
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-xl border border-light-outline-variant/70 shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" data-i18n="estHeader">Live Browser Preview</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="estTitle">Tax Computation</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">ESTIMATE</span>
+            </header>
+
+            <!-- Hero Balance -->
+            <div class="rounded bg-light-secondary-container/45 border border-light-secondary/20 p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container" id="balance-label">Estimated Refund</span>
+              <p data-design-text-token="display-lg" class="font-mono text-display-lg-mobile lg:text-display-lg text-light-secondary tabular-nums" id="val-balance">−RM 800.50</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Credits (PCB) exceed net tax payable</span>
+            </div>
+
+            <!-- Deterministic Trace (§8.6) -->
+            <dl class="flex flex-col gap-gutter-sm text-body-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-md" class="text-light-on-surface-variant">Aggregate Income</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">RM 120,000.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-md" class="text-light-on-surface-variant">Total Reliefs Allowed</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums" id="val-reliefs">−RM 38,950.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40">
+                <dt data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Chargeable Income</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums" id="val-ci">RM 81,050.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-md" class="text-light-on-surface-variant">Scale Tax (YA 2025)</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums" id="val-tax">RM 5,799.50</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-md" class="text-light-on-surface-variant">PCB Paid (EMP-001)</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">−RM 6,600.00</dd>
+              </div>
+            </dl>
+
+            <!-- "Why this number?" Band Drill-down -->
+            <div class="pt-gutter-sm border-t border-light-outline-variant/40">
+              <button type="button" onclick="toggleBands()" aria-expanded="false" id="btn-bands" class="w-full flex items-center justify-between py-gutter-xs text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+                  Why this number? (Band breakdown)
+                </span>
+                <span class="material-symbols-outlined text-[18px]" id="bands-chevron" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="bands-panel" class="hidden pt-gutter-sm flex flex-col gap-gutter-xs">
+                <table class="w-full text-left font-mono text-mono-sm tabular-nums">
+                  <thead class="text-light-on-surface-variant border-b border-light-outline-variant/40">
+                    <tr>
+                      <th class="py-1">Band (RM)</th>
+                      <th class="py-1 text-right">Rate</th>
+                      <th class="py-1 text-right">Tax (RM)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bands-tbody" class="divide-y divide-light-outline-variant/20 text-light-on-surface"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- AI Explainer Trigger & Grounded Output (§13) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleAI()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="explainBtn">Explain my tax</span>
+              </button>
+
+              <div id="ai-panel" class="rounded bg-light-surface-container-low p-gutter-md border border-light-outline-variant/60 flex flex-col gap-gutter-sm hidden">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Gemini Plain-Language Summary</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Grounded</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty" id="ai-text">
+                  Based on your YA 2025 estimate, you have an estimated refund of RM 800.50. From your RM 120,000.00 employment income, RM 38,950.00 in allowed reliefs leaves RM 81,050.00 in chargeable income. Your scale tax is RM 5,799.50, which is fully covered by RM 6,600.00 in PCB already deducted. Note: EPF was capped at RM 4,000.00 and SOCSO/EIS at RM 350.00.
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant italic">
+                  This is an estimate for information only and not tax advice. LHDN&#39;s assessment prevails.
+                </p>
+              </div>
+            </div>
+
+            <!-- Primary Next Step -->
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="continueBtn">Continue to Review</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const BANDS_YA2025 = [
+      { upTo: 500000, rateBp: 0, label: '0 – 5,000' },
+      { upTo: 2000000, rateBp: 100, label: '5,001 – 20,000' },
+      { upTo: 3500000, rateBp: 300, label: '20,001 – 35,000' },
+      { upTo: 5000000, rateBp: 600, label: '35,001 – 50,000' },
+      { upTo: 7000000, rateBp: 1100, label: '50,001 – 70,000' },
+      { upTo: 10000000, rateBp: 1900, label: '70,001 – 100,000' },
+      { upTo: 40000000, rateBp: 2500, label: '100,001 – 400,000' },
+      { upTo: 60000000, rateBp: 2600, label: '400,001 – 600,000' },
+      { upTo: 200000000, rateBp: 2800, label: '600,001 – 2,000,000' },
+      { upTo: null, rateBp: 3000, label: 'Above 2,000,000' }
+    ];
+
+    const toSen = (rm) => Math.max(0, Math.round((Number(rm) || 0) * 100));
+    const fmtRM = (sen) => {
+      const neg = sen < 0;
+      const abs = Math.abs(sen);
+      const str = (abs / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (neg ? '−RM ' : 'RM ') + str;
+    };
+
+    function stepChild(delta) {
+      const el = document.getElementById('input-child');
+      const next = Math.max(0, Math.min(15, (parseInt(el.value, 10) || 0) + delta));
+      el.value = next;
+      recompute();
+    }
+
+    function recompute() {
+      const incomeSen = 12000000;
+      const pcbSen = 660000;
+
+      const selfSen = 900000;
+      const spouseClaim = toSen(document.getElementById('input-spouse').value);
+      const spouseAllowed = Math.min(spouseClaim, 400000);
+      const childQty = Math.max(0, Math.min(15, parseInt(document.getElementById('input-child').value, 10) || 0));
+      const childAllowed = childQty * 200000;
+
+      const epfClaim = toSen(document.getElementById('input-epf').value);
+      const epfAllowed = Math.min(epfClaim, 400000);
+      const lifeClaim = toSen(document.getElementById('input-life').value);
+      const lifeAllowed = Math.min(lifeClaim, 300000, Math.max(0, 700000 - epfAllowed));
+      const epfLifeGroupUsed = epfAllowed + lifeAllowed;
+      const eduMedClaim = toSen(document.getElementById('input-edumed').value);
+      const eduMedAllowed = Math.min(eduMedClaim, 400000);
+      const socsoClaim = toSen(document.getElementById('input-socso').value);
+      const socsoAllowed = Math.min(socsoClaim, 35000);
+
+      const lifestyleAllowed = Math.min(toSen(document.getElementById('input-lifestyle').value), 250000);
+      const sportsAllowed = Math.min(toSen(document.getElementById('input-sports').value), 100000);
+      const parentAllowed = Math.min(toSen(document.getElementById('input-parent').value), 800000);
+      const sspnAllowed = Math.min(toSen(document.getElementById('input-sspn').value), 800000);
+
+      document.getElementById('meter-spouse').style.width = Math.min(100, (spouseAllowed / 400000) * 100) + '%';
+      document.getElementById('label-spouse').textContent = `Allowed: ${fmtRM(spouseAllowed)} / RM 4,000.00`;
+      document.getElementById('allowed-child').textContent = fmtRM(childAllowed);
+
+      document.getElementById('meter-epf-life-group').style.width = Math.min(100, (epfLifeGroupUsed / 700000) * 100) + '%';
+      document.getElementById('label-epf-life-group').textContent = `${fmtRM(epfLifeGroupUsed)} / RM 7,000.00 used`;
+
+      document.getElementById('meter-epf').style.width = Math.min(100, (epfAllowed / 400000) * 100) + '%';
+      document.getElementById('label-epf').textContent = `Allowed: ${fmtRM(epfAllowed)} / RM 4,000.00`;
+      document.getElementById('badge-epf-capped').classList.toggle('hidden', epfClaim <= 400000);
+      document.getElementById('reason-epf').classList.toggle('hidden', epfClaim <= 400000);
+      document.getElementById('reason-epf').textContent = `Reduced from ${fmtRM(epfClaim)} to ${fmtRM(epfAllowed)} (per-item cap)`;
+
+      document.getElementById('meter-life').style.width = Math.min(100, (lifeAllowed / 300000) * 100) + '%';
+      document.getElementById('label-life').textContent = `Allowed: ${fmtRM(lifeAllowed)} / RM 3,000.00`;
+
+      document.getElementById('meter-edumed').style.width = Math.min(100, (eduMedAllowed / 400000) * 100) + '%';
+      document.getElementById('label-edumed').textContent = `Allowed: ${fmtRM(eduMedAllowed)} / RM 4,000.00 (${fmtRM(400000 - eduMedAllowed)} unused)`;
+
+      document.getElementById('meter-socso').style.width = Math.min(100, (socsoAllowed / 35000) * 100) + '%';
+      document.getElementById('label-socso').textContent = `Allowed: ${fmtRM(socsoAllowed)} / RM 350.00`;
+      document.getElementById('badge-socso-capped').classList.toggle('hidden', socsoClaim <= 35000);
+      document.getElementById('reason-socso').classList.toggle('hidden', socsoClaim <= 35000);
+      document.getElementById('reason-socso').textContent = `Reduced from ${fmtRM(socsoClaim)} to ${fmtRM(socsoAllowed)} (per-item cap)`;
+
+      const familyTotal = selfSen + spouseAllowed + childAllowed;
+      const retirementTotal = epfAllowed + lifeAllowed + eduMedAllowed + socsoAllowed;
+      const lifestyleTotal = lifestyleAllowed + sportsAllowed + parentAllowed + sspnAllowed;
+      document.getElementById('subtotal-family').textContent = fmtRM(familyTotal);
+      document.getElementById('subtotal-retirement').textContent = fmtRM(retirementTotal);
+      document.getElementById('subtotal-lifestyle').textContent = fmtRM(lifestyleTotal);
+
+      const totalReliefs = familyTotal + retirementTotal + lifestyleTotal;
+      const ci = Math.max(0, incomeSen - totalReliefs);
+
+      let lower = 0, scaleTax = 0;
+      const tbody = document.getElementById('bands-tbody');
+      tbody.innerHTML = '';
+      for (const b of BANDS_YA2025) {
+        const upper = b.upTo ?? Number.POSITIVE_INFINITY;
+        const slice = Math.max(0, Math.min(ci, upper) - lower);
+        const tax = Math.floor((slice * b.rateBp) / 10000 + 0.5);
+        scaleTax += tax;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="py-1">${b.label}</td><td class="py-1 text-right">${(b.rateBp / 100)}%</td><td class="py-1 text-right">${(tax / 100).toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+        if (ci <= upper) break;
+        lower = upper;
+      }
+
+      const rebate = ci <= 3500000 ? 40000 : 0;
+      const netTax = Math.max(0, scaleTax - rebate);
+      const balance = netTax - pcbSen;
+
+      document.getElementById('val-reliefs').textContent = '−' + fmtRM(totalReliefs);
+      document.getElementById('val-ci').textContent = fmtRM(ci);
+      document.getElementById('val-tax').textContent = fmtRM(netTax);
+      document.getElementById('val-balance').textContent = fmtRM(balance);
+      document.getElementById('balance-label').textContent = balance < 0 ? 'Estimated Refund' : 'Estimated Tax Payable';
+    }
+
+    function toggleBands() {
+      const panel = document.getElementById('bands-panel');
+      const btn = document.getElementById('btn-bands');
+      const chev = document.getElementById('bands-chevron');
+      const hidden = panel.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!hidden));
+      chev.textContent = hidden ? 'expand_more' : 'expand_less';
+    }
+
+    function toggleAI() {
+      document.getElementById('ai-panel').classList.toggle('hidden');
+    }
+
+    const I18N = {
+      en: {
+        sandboxBanner: 'SANDBOX — synthetic data only. Rule set YA2025-v1 active. Not connected to live LHDN MyTax.',
+        navDashboard: 'Dashboard',
+        navFiling: 'YA 2025 Filing',
+        navProfile: 'Profile & Residency',
+        navEA: 'EA Pre-fill',
+        navDocs: 'Documents',
+        navAlerts: 'Notifications',
+        languageLabel: 'Language',
+        pageTitle: 'YA 2025 Individual Income Tax Return',
+        saveDraft: 'Save Draft',
+        stepProfile: '1. Profile',
+        stepIncome: '2. Income',
+        stepReliefs: '3. Reliefs',
+        stepReview: '4. Review',
+        stepSubmit: '5. Submit',
+        estHeader: 'Live Browser Preview',
+        estTitle: 'Tax Computation',
+        explainBtn: 'Explain my tax',
+        continueBtn: 'Continue to Review'
+      },
+      ms: {
+        sandboxBanner: 'KOTAK PASIR — data sintetik sahaja. Set peraturan YA2025-v1 aktif. Tidak bersambung ke MyTax LHDN.',
+        navDashboard: 'Papan Pemuka',
+        navFiling: 'Borang YA 2025',
+        navProfile: 'Profil & Pemastautin',
+        navEA: 'Pra-isi EA',
+        navDocs: 'Dokumen',
+        navAlerts: 'Notifikasi',
+        languageLabel: 'Bahasa',
+        pageTitle: 'Penyata Cukai Pendapatan Individu YA 2025',
+        saveDraft: 'Simpan Draf',
+        stepProfile: '1. Profil',
+        stepIncome: '2. Pendapatan',
+        stepReliefs: '3. Pelepasan',
+        stepReview: '4. Semakan',
+        stepSubmit: '5. Hantar',
+        estHeader: 'Pratonton Langsung Pelayar',
+        estTitle: 'Pengiraan Cukai',
+        explainBtn: 'Terangkan cukai saya',
+        continueBtn: 'Teruskan ke Semakan'
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition duration-state-change'
+        : 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition duration-state-change';
+      document.getElementById('lang-ms').className = lang === 'ms'
+        ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition duration-state-change'
+        : 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition duration-state-change';
+    }
+
+    recompute();
+  </script>
+</body></html>

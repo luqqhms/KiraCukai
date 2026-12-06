@@ -1,0 +1,429 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Root account metadata for an authenticated KiraCukai taxpayer",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Preferred UI language",
+          "enum": ["en", "ms"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "activeFilingId": {
+          "type": "string",
+          "description": "Document ID of the currently active filing revision",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether initial sandbox records have been provisioned once for this user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": ["ownerId", "lang", "activeFilingId", "seeded", "createdAt", "updatedAt"]
+    },
+    "TaxpayerProfileDoc": {
+      "title": "TaxpayerProfileDoc",
+      "description": "Private taxpayer PII and residency particulars isolated under private subcollection",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the taxpayer",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Taxpayer full name as per NRIC",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Display role label",
+          "enum": ["TAXPAYER"],
+          "minLength": 8,
+          "maxLength": 8
+        },
+        "tin": {
+          "type": "string",
+          "description": "LHDN Tax Identification Number",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9\\-]+$"
+        },
+        "nricMasked": {
+          "type": "string",
+          "description": "Masked NRIC string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "residencyDays": {
+          "type": "integer",
+          "description": "Number of days present in Malaysia during YA 2025"
+        },
+        "residencyStatus": {
+          "type": "string",
+          "description": "Derived residency status",
+          "enum": ["Resident", "Non-Resident"]
+        },
+        "residencyRule": {
+          "type": "string",
+          "description": "Applied residency rule code",
+          "enum": ["DAYS_182", "NON_RES_FLAT_30"]
+        },
+        "maritalStatus": {
+          "type": "string",
+          "description": "Taxpayer marital and assessment status",
+          "enum": ["Married (Spouse No Income)", "Married (Joint/Separate)", "Single"]
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Taxpayer contact email address",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "authorisedAgent": {
+          "type": "string",
+          "description": "Authorised tax agent name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "employerName": {
+          "type": "string",
+          "description": "Primary employer name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "employerCode": {
+          "type": "string",
+          "description": "Employer sandbox code",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "roleLabel",
+        "tin",
+        "nricMasked",
+        "residencyDays",
+        "residencyStatus",
+        "residencyRule",
+        "maritalStatus",
+        "email",
+        "authorisedAgent",
+        "employerName",
+        "employerCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaxFilingDoc": {
+      "title": "TaxFilingDoc",
+      "description": "YA 2025 Individual Income Tax Return draft or submitted record",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the filing owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taxYear": {
+          "type": "integer",
+          "description": "Year of Assessment (e.g. 2025)"
+        },
+        "step": {
+          "type": "integer",
+          "description": "Current stepper step (1 to 5)"
+        },
+        "income": {
+          "type": "object",
+          "description": "Income and PCB credit figures"
+        },
+        "reliefs": {
+          "type": "object",
+          "description": "Claimed relief amounts"
+        },
+        "status": {
+          "type": "string",
+          "description": "Filing lifecycle status",
+          "enum": ["DRAFT ESTIMATE", "SUBMITTED (SANDBOX)"]
+        },
+        "declaredAccurate": {
+          "type": "boolean",
+          "description": "Taxpayer declaration confirmation flag"
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "Formatted submission timestamp or empty string",
+          "maxLength": 64
+        },
+        "acknowledgementId": {
+          "type": "string",
+          "description": "Sandbox acknowledgement slip ID or empty string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "taxYear",
+        "step",
+        "income",
+        "reliefs",
+        "status",
+        "declaredAccurate",
+        "submittedAt",
+        "acknowledgementId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DocumentReceiptDoc": {
+      "title": "DocumentReceiptDoc",
+      "description": "Supporting receipt or EA document record",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the document owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Receipt or document title",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "categoryCode": {
+          "type": "string",
+          "description": "Relief category code",
+          "enum": [
+            "PARENT_MEDICAL",
+            "LIFESTYLE",
+            "LIFESTYLE_SPORTS",
+            "SSPN",
+            "EDU_MED_INS",
+            "EA_FORM"
+          ]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "description": "Human-readable category label",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "vendor": {
+          "type": "string",
+          "description": "Merchant or issuer name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "description": "Receipt date YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "amountRM": {
+          "type": "number",
+          "description": "Receipt amount in MYR"
+        },
+        "status": {
+          "type": "string",
+          "description": "Verification status",
+          "enum": ["Verified", "Pending Review"]
+        },
+        "referenceNo": {
+          "type": "string",
+          "description": "Receipt or invoice reference number",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional supporting notes",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "categoryCode",
+        "categoryLabel",
+        "vendor",
+        "date",
+        "amountRM",
+        "status",
+        "referenceNo",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationDoc": {
+      "title": "NotificationDoc",
+      "description": "Taxpayer advisory or pre-fill notification",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the notification recipient",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "English notification title",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "titleMs": {
+          "type": "string",
+          "description": "Bahasa Melayu notification title",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "bodyEn": {
+          "type": "string",
+          "description": "English notification body",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "bodyMs": {
+          "type": "string",
+          "description": "Bahasa Melayu notification body",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Display timestamp string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "description": "Notification severity",
+          "enum": ["info", "warning", "success"]
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the notification has been read"
+        },
+        "targetRoute": {
+          "type": "string",
+          "description": "Target sidebar view route",
+          "enum": ["dashboard", "filing", "profile", "ea-prefill", "documents", "notifications"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "titleEn",
+        "titleMs",
+        "bodyEn",
+        "bodyMs",
+        "timestamp",
+        "type",
+        "read",
+        "targetRoute",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Root account preferences and active filing pointer for a signed-in taxpayer"
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/TaxpayerProfileDoc" },
+      "description": "Isolated PII document storing taxpayer identity, TIN, NRIC, email, and residency status"
+    },
+    "/users/{userId}/filings/{filingId}": {
+      "schema": { "$ref": "#/entities/TaxFilingDoc" },
+      "description": "YA 2025 tax return drafts and submitted sandbox records"
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentReceiptDoc" },
+      "description": "Supporting relief receipts and Form EA documents"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationDoc" },
+      "description": "Taxpayer advisory alerts and pre-fill status notifications"
+    }
+  }
+}
